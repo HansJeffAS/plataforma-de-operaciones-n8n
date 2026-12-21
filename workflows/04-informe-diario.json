@@ -6,10 +6,10 @@
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        -496,
+        -288,
         128
       ],
-      "id": "d5e853af-15b0-43fa-bbd4-fce0931a1eca",
+      "id": "d1e33bd9-d396-430b-909f-04f3b0eb51a3",
       "name": "When clicking ‘Execute workflow’"
     },
     {
@@ -25,10 +25,10 @@
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.4,
       "position": [
-        -496,
+        -288,
         -96
       ],
-      "id": "37c21bbb-2085-44d8-9dad-df199ced7a38",
+      "id": "929b2d4c-3953-48a8-9b31-b4787685ff3b",
       "name": "Schedule Diario"
     },
     {
@@ -52,15 +52,15 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        -176,
+        32,
         128
       ],
-      "id": "2944186d-472d-4322-bff9-77641abc0c11",
+      "id": "75f277e3-d68b-43b1-a1d5-3415b56fcd12",
       "name": "Incidencias",
       "alwaysOutputData": true,
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "wGZ1JtaoaKv4i4Bq",
+          "id": "FVcrHdwpo7uYklTc",
           "name": "Google Sheets account"
         }
       }
@@ -86,15 +86,15 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        -176,
+        32,
         -96
       ],
-      "id": "db04aa10-6ba2-4c90-8cc9-2587df0d52d7",
+      "id": "51d5516b-d71e-4e06-968d-5731e55f1c20",
       "name": "Checks",
       "alwaysOutputData": true,
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "wGZ1JtaoaKv4i4Bq",
+          "id": "FVcrHdwpo7uYklTc",
           "name": "Google Sheets account"
         }
       }
@@ -104,10 +104,10 @@
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.3,
       "position": [
-        96,
+        304,
         16
       ],
-      "id": "c43d04b8-c446-46ed-a9e1-f2bd3c79366a",
+      "id": "f940a6a9-b0b4-409b-9956-6cb6baa1392b",
       "name": "Merge"
     },
     {
@@ -117,10 +117,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        320,
+        528,
         16
       ],
-      "id": "5df82246-fa00-4cb0-9fe7-5aa945cc0266",
+      "id": "3dc3c365-b2cd-4cb5-9338-1d79e43a12c0",
       "name": "Últimas 24 horas"
     },
     {
@@ -131,12 +131,12 @@
           "fileName": "={{ 'informe_' + new Date().toISOString().split('T')[0] + '.csv' }}"
         }
       },
-      "id": "f7738843-1fdf-4b38-b648-5eff8deba7c4",
+      "id": "f35c9750-82a7-4af6-8ce0-899289d00613",
       "name": "Spreadsheet File (CSV)",
       "type": "n8n-nodes-base.spreadsheetFile",
       "typeVersion": 2,
       "position": [
-        832,
+        1040,
         96
       ]
     },
@@ -149,10 +149,10 @@
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.3,
       "position": [
-        1072,
+        1280,
         16
       ],
-      "id": "9ea76879-36fb-41e3-8a01-601ae9c8d6f6",
+      "id": "96225ed8-aab3-4729-8b5c-afbd4dca4a3b",
       "name": "Combinar HTML + CSV"
     },
     {
@@ -162,10 +162,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        544,
+        752,
         96
       ],
-      "id": "da2427f9-e825-4137-ae57-f5d9df3749e1",
+      "id": "f7d65ae9-319a-4f52-aa2b-a1ab6d73dbde",
       "name": "Row CSV"
     },
     {
@@ -175,10 +175,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        688,
+        896,
         -64
       ],
-      "id": "0d77adec-692d-41e6-83a6-e09ef2cd12ee",
+      "id": "69666557-5e56-457a-9959-df6f79353d95",
       "name": "HTML Informe",
       "alwaysOutputData": false
     },
@@ -195,15 +195,15 @@
       "type": "n8n-nodes-base.emailSend",
       "typeVersion": 2.1,
       "position": [
-        1344,
+        1552,
         16
       ],
-      "id": "caf036a6-c644-4e42-b822-454db968e0e6",
+      "id": "dcce0d49-a4f2-410b-a469-9fc213b8510b",
       "name": "Send an Email",
-      "webhookId": "74ba45d8-d240-443d-92eb-5adfa4df2bc0",
+      "webhookId": "371265a3-0562-425c-8ea1-adeb152b8cbb",
       "credentials": {
         "smtp": {
-          "id": "Yt1SqOGfBh13BP4Y",
+          "id": "CCfqfNhtNU9XDDlj",
           "name": "SMTP account"
         }
       }
@@ -342,16 +342,16 @@
     "executionOrder": "v1",
     "binaryMode": "separate",
     "timeSavedMode": "fixed",
-    "errorWorkflow": "YoCz5xSVDqDBWf32",
+    "errorWorkflow": "IlhRvHo3rJ65nlzs",
     "callerPolicy": "workflowsFromSameOwner",
     "availableInMCP": false
   },
-  "versionId": "25d903ab-430f-4a37-a0c5-999d4929e039",
+  "versionId": "f7be0fab-536d-4473-9b29-16c9ca823bfc",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "4b7b8fe7401c730e143b7d58ac3d8f781e98fdba341f174ba94e4c40ffab3c8f"
+    "instanceId": "68f36cc15ad6f734307b3db69a5c3da17a2c87c469617f2784f683994e9afb2a"
   },
   "nodeGroups": [],
-  "id": "JcjOzLzu3bXiyfwY",
+  "id": "RIeGjOkIjKezS3hh",
   "tags": []
 }

@@ -99,6 +99,7 @@ flowchart LR
 | `Clasificar estado` | Switch | Clasifica en `CAÍDO` (error de red o `http_status >= 400`), `DEGRADADO` (`200..399` y latencia > umbral) o `OK` (fallback). |
 | `Estado CAÍDO` / `Estado DEGRADADO` / `Estado OK` | Set | Asignan el campo `estado` (`CAÍDO`, `DEGRADADO` u `OK`) manteniendo los datos del servicio. |
 | `Guardar en checks` | Google Sheets | Inserta una fila en la hoja `checks` con marca temporal ISO 8601 y métricas del chequeo. |
+| `Normalizar campos` | Set | Normaliza los campos que se reciben del loop para facilitar su uso en el notificador (Execute Workflow) `02-notificador`. |
 | `Notificador` | Execute Workflow | Al acabar el bucle, envía los 6 resultados con `tipo = "estado"` al sub-workflow `02-notificador`. |
 | `Conteo avisos` | Code | Cuenta cuántos ítems devolvieron `notificado === true` y lo registra en el log con `console.log`. |
 
@@ -115,7 +116,6 @@ flowchart LR
 | `Respuesta Notificado` | Set | Devuelve `{ notificado: true, motivo }` tras enviar el correo. |
 | `Respuesta No Notificado` | Set | Devuelve `{ notificado: false, motivo }` cuando no hubo cambio notificable. |
 | `Respuesta al Llamador` | Merge | Unifica las respuestas de ambas ramas para devolverlas al workflow llamador. |
-| `Borrar_Datos` | Code | Nodo auxiliar manual para reiniciar `staticData.estados` en pruebas si fuera necesario. |
 
 ### Workflow `03-api-incidencias` ([03-api-incidencias.json](workflows/03-api-incidencias.json))
 
@@ -133,6 +133,7 @@ flowchart LR
 | `Construir incidencia` | Code | Genera `id` (`INC-yyyyMMdd-HHmmss-NNN`), `creada` y `vence` en formato ISO 8601, `responsable`, `email` y `estado = "ABIERTA"`. |
 | `Guardar en incidencias` | Google Sheets | Inserta la incidencia completa en la hoja `incidencias`. |
 | `¿Es crítica?` | If | Comprueba si `severidad === "critica"`. |
+| `Normalizar campos` | Set | Normaliza los campos de la incidencia para facilitar su uso en el notificador (Execute Workflow) `02-notificador`. |
 | `Avisar notificador` | Execute Workflow | Invoca `02-notificador` con `tipo = "incidencia"` y `Wait for Sub-Workflow Completion` desactivado para no bloquear la respuesta HTTP. |
 | `Responder 201` | Respond to Webhook | Devuelve HTTP `201` con `{ ok: true, id, vence, responsable }`. |
 
@@ -218,4 +219,4 @@ El plan de pruebas completo (`T1` a `T12`) con los comandos utilizados, resultad
 | Miembro | Responsabilidad principal |
 | :--- | :--- |
 | **Hans Arauco (`HansJeffAS`)** | Diseño e implementación de workflows, pruebas `T1`–`T12` y documentación. |
-| **Santiago Vedia (``)** | Lógica de programación, revisión de nodos de código e implementacion de webhooks. |
+| **Santiago Vedia (`santivediap`)** | Lógica de programación, revisión de nodos de código e implementacion de webhooks. |

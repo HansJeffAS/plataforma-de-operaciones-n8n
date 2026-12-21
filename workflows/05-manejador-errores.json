@@ -6,10 +6,10 @@
       "type": "n8n-nodes-base.errorTrigger",
       "typeVersion": 1,
       "position": [
-        96,
-        -64
+        0,
+        0
       ],
-      "id": "67f6380e-3846-4625-9621-f1feae69421a",
+      "id": "dfc4a71b-7726-4347-91ed-c531b952708d",
       "name": "Capturar error"
     },
     {
@@ -59,10 +59,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        320,
-        -64
+        224,
+        0
       ],
-      "id": "e7f0473c-7030-42ba-936d-153a64da80b4",
+      "id": "c95d6360-2087-4ee5-adf4-f9d19acccc16",
       "name": "Extraer contexto"
     },
     {
@@ -72,10 +72,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        544,
-        -64
+        448,
+        0
       ],
-      "id": "90e43272-6e07-4633-b8ec-2f5394b7ee9a",
+      "id": "5ca9fde5-64a1-4d97-a49c-50df9749bfcf",
       "name": "Construir mensaje"
     },
     {
@@ -89,15 +89,15 @@
       "type": "n8n-nodes-base.emailSend",
       "typeVersion": 2.1,
       "position": [
-        768,
-        -64
+        672,
+        0
       ],
-      "id": "5e20016c-40d0-4380-beec-c51ff6aa0a8e",
+      "id": "d161b8be-1b33-4bf7-9bb8-5eedfeae915b",
       "name": "Enviar alerta",
-      "webhookId": "ba17fbd0-d9d6-494d-af21-efcdfed491a6",
+      "webhookId": "9a0bf061-722c-45df-83d6-27f0158ed915",
       "credentials": {
         "smtp": {
-          "id": "Yt1SqOGfBh13BP4Y",
+          "id": "CCfqfNhtNU9XDDlj",
           "name": "SMTP account"
         }
       }
@@ -144,11 +144,11 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "57057301-2562-479e-932c-eb131cb63ae4",
+  "versionId": "cf7c3571-53b4-4d31-9d78-d0c31b347030",
   "meta": {
-    "instanceId": "4b7b8fe7401c730e143b7d58ac3d8f781e98fdba341f174ba94e4c40ffab3c8f"
+    "instanceId": "68f36cc15ad6f734307b3db69a5c3da17a2c87c469617f2784f683994e9afb2a"
   },
   "nodeGroups": [],
-  "id": "YoCz5xSVDqDBWf32",
+  "id": "IlhRvHo3rJ65nlzs",
   "tags": []
 }

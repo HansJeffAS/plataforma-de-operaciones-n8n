@@ -8,10 +8,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -208,
-        -144
+        0,
+        -128
       ],
-      "id": "08a7cc93-34cd-4b97-9bd8-45d59ce56f41",
+      "id": "dac552bb-de79-438e-92c3-9bd58208dd02",
       "name": "Config"
     },
     {
@@ -19,10 +19,10 @@
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        -416,
-        80
+        -336,
+        96
       ],
-      "id": "7185a543-c697-4600-8676-525b2e101e05",
+      "id": "c4ad8451-2ef2-42cb-838d-257e89415e00",
       "name": "Ejecución manual"
     },
     {
@@ -38,10 +38,10 @@
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.4,
       "position": [
-        -496,
-        -64
+        -416,
+        -48
       ],
-      "id": "8f818e50-5d46-412f-861b-ee35e8c129ce",
+      "id": "def6bd84-6210-4651-9351-8e324765bb93",
       "name": "Cada 5 minutos"
     },
     {
@@ -51,10 +51,10 @@
       "type": "n8n-nodes-base.splitInBatches",
       "typeVersion": 3,
       "position": [
-        0,
-        -144
+        304,
+        -128
       ],
-      "id": "ebc47914-b4a8-4662-b17c-a19990f15678",
+      "id": "a6023bc4-97df-40d4-b498-10a513d7a52d",
       "name": "Iteración de servicios"
     },
     {
@@ -74,10 +74,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        256,
-        80
+        560,
+        96
       ],
-      "id": "ffd1cfa0-1008-417b-a750-a7e18629bd91",
+      "id": "345d45fa-4b35-45db-a59a-60c22dccbc9d",
       "name": "Marcar t0"
     },
     {
@@ -96,10 +96,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        496,
-        80
+        800,
+        96
       ],
-      "id": "d8eb61cf-335b-4657-a385-084b88f30fce",
+      "id": "80e41cff-50bb-4b3f-abf7-bac86c156c86",
       "name": "Comprobar servicio",
       "alwaysOutputData": false,
       "retryOnFail": true,
@@ -112,10 +112,10 @@
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.3,
       "position": [
-        768,
-        80
+        1072,
+        96
       ],
-      "id": "0a61c8ca-2e42-4dc1-a39a-e1aeef18cc8d",
+      "id": "a801984b-3264-49e9-96c5-d30e58b2f719",
       "name": "Unir éxito y error"
     },
     {
@@ -159,10 +159,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        976,
-        80
+        1280,
+        96
       ],
-      "id": "1ed359e7-e831-41d5-beaf-ff4fc20343c9",
+      "id": "4e69a777-e022-4cfa-a93f-d09b1a5a2d80",
       "name": "Normalizar resultado"
     },
     {
@@ -253,10 +253,10 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.5,
       "position": [
-        1200,
-        64
+        1504,
+        80
       ],
-      "id": "52406f80-2bc4-419b-b396-0c03d5ec7d61",
+      "id": "d05d057d-6a51-4c9e-9550-196b349d1a6c",
       "name": "Clasificar estado"
     },
     {
@@ -269,10 +269,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        1520,
-        -112
+        1824,
+        -96
       ],
-      "id": "2cadb33b-d7b5-40d2-9ff1-b1c8c0f605e3",
+      "id": "f3615c59-5a73-4934-8ff6-b57dd05130f7",
       "name": "Estado CAÍDO"
     },
     {
@@ -285,10 +285,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        1520,
-        80
+        1824,
+        96
       ],
-      "id": "2fc591c3-1e27-46dc-bc3b-46f3b18c6980",
+      "id": "d7c4264d-3801-447f-8ec5-f266bd800156",
       "name": "Estado DEGRADADO"
     },
     {
@@ -301,10 +301,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        1520,
-        272
+        1824,
+        288
       ],
-      "id": "21a8e674-baa7-4eed-8cf0-8f584f07c9ef",
+      "id": "e5a78a2c-d10b-45b8-b21c-105e3b89edfd",
       "name": "Estado OK"
     },
     {
@@ -418,14 +418,14 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        1824,
-        352
+        2128,
+        368
       ],
-      "id": "37aa5249-a9e3-444b-979d-0c276705a2d0",
+      "id": "1eb96c8e-1111-4c5d-8467-8b6b3f1e1d41",
       "name": "Guardar en checks",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "wGZ1JtaoaKv4i4Bq",
+          "id": "FVcrHdwpo7uYklTc",
           "name": "Google Sheets account"
         }
       }
@@ -434,18 +434,18 @@
       "parameters": {
         "workflowId": {
           "__rl": true,
-          "value": "ohMb1F2oqJOXgBiv",
+          "value": "ed9tpwjLV0anFDa1",
           "mode": "list",
-          "cachedResultUrl": "/workflow/ohMb1F2oqJOXgBiv",
+          "cachedResultUrl": "/workflow/ed9tpwjLV0anFDa1",
           "cachedResultName": "02-notificador"
         },
         "workflowInputs": {
           "mappingMode": "defineBelow",
           "value": {
-            "tipo": "estado",
-            "clave": "={{ $json.servicio }}",
+            "tipo": "={{ $json.tipo }}",
             "estado": "={{ $json.estado }}",
-            "detalle": "={{ $json.error ? $json.error : ('HTTP ' + $json.http_status + ' en ' + $json.latencia_ms + ' ms') }}"
+            "clave": "={{ $json.clave }}",
+            "detalle": "={{ $json.detalle }}"
           },
           "matchingColumns": [],
           "schema": [
@@ -456,8 +456,7 @@
               "defaultMatch": false,
               "display": true,
               "canBeUsedToMatch": true,
-              "type": "string",
-              "removed": false
+              "type": "string"
             },
             {
               "id": "clave",
@@ -466,8 +465,7 @@
               "defaultMatch": false,
               "display": true,
               "canBeUsedToMatch": true,
-              "type": "string",
-              "removed": false
+              "type": "string"
             },
             {
               "id": "estado",
@@ -476,8 +474,7 @@
               "defaultMatch": false,
               "display": true,
               "canBeUsedToMatch": true,
-              "type": "string",
-              "removed": false
+              "type": "string"
             },
             {
               "id": "detalle",
@@ -486,8 +483,7 @@
               "defaultMatch": false,
               "display": true,
               "canBeUsedToMatch": true,
-              "type": "string",
-              "removed": false
+              "type": "string"
             }
           ],
           "attemptToConvertTypes": false,
@@ -498,10 +494,10 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.4,
       "position": [
-        224,
-        -240
+        752,
+        -224
       ],
-      "id": "920c02e7-4590-426a-8e2c-dd386311d960",
+      "id": "f957a17c-1f86-4316-a2fd-297bb2a82e42",
       "name": "Notificador"
     },
     {
@@ -511,11 +507,52 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        448,
-        -240
+        960,
+        -224
       ],
-      "id": "e98786f8-62a0-4fe6-a06a-6d44508db178",
+      "id": "45a70221-f28f-44ff-840a-39e0f0d3edd8",
       "name": "Conteo avisos"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0ae673e7-84f5-459f-999e-4931f645e8bc",
+              "name": "tipo",
+              "value": "estado",
+              "type": "string"
+            },
+            {
+              "id": "5278b99c-f06b-44be-bd85-1ae8fba47b34",
+              "name": "clave",
+              "value": "={{ $json.servicio }}",
+              "type": "string"
+            },
+            {
+              "id": "65b81dd8-3cb9-48eb-86d1-b1c3086ce8a7",
+              "name": "estado",
+              "value": "={{ $json.estado }}",
+              "type": "string"
+            },
+            {
+              "id": "e3e828dd-fc1b-4224-a84b-556d172804c1",
+              "name": "detalle",
+              "value": "={{ $json.error ? $json.error : ('HTTP ' + $json.http_status + ' en ' + $json.latencia_ms + ' ms') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        528,
+        -224
+      ],
+      "id": "9e0c3042-25e6-4b7f-a63a-db965a7ddfc1",
+      "name": "Normalizar campos"
     }
   ],
   "pinData": {},
@@ -557,7 +594,7 @@
       "main": [
         [
           {
-            "node": "Notificador",
+            "node": "Normalizar campos",
             "type": "main",
             "index": 0
           }
@@ -701,6 +738,17 @@
           }
         ]
       ]
+    },
+    "Normalizar campos": {
+      "main": [
+        [
+          {
+            "node": "Notificador",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": false,
@@ -708,15 +756,16 @@
     "executionOrder": "v1",
     "binaryMode": "separate",
     "timeSavedMode": "fixed",
-    "errorWorkflow": "YoCz5xSVDqDBWf32",
+    "errorWorkflow": "IlhRvHo3rJ65nlzs",
     "callerPolicy": "workflowsFromSameOwner",
     "availableInMCP": false
   },
-  "versionId": "e1c8baf8-1b85-4d16-9217-919057944d52",
+  "versionId": "7121c217-8e88-4e54-a173-745a86002e0a",
   "meta": {
-    "instanceId": "4b7b8fe7401c730e143b7d58ac3d8f781e98fdba341f174ba94e4c40ffab3c8f"
+    "templateCredsSetupCompleted": true,
+    "instanceId": "68f36cc15ad6f734307b3db69a5c3da17a2c87c469617f2784f683994e9afb2a"
   },
   "nodeGroups": [],
-  "id": "fRnOUs1pe2QRaXU0",
+  "id": "02tsghKV3Yjvfblm",
   "tags": []
 }

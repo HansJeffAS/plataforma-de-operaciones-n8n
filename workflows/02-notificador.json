@@ -5,13 +5,13 @@
       "parameters": {
         "jsCode": "const staticData = $getWorkflowStaticData('global');\nif (!staticData.estados) {\n  staticData.estados = {};\n}\n\nconst items = $input.all();\nconst resultados = [];\n\nfor (const item of items) {\n  const { tipo, clave, estado, detalle } = item.json;\n  const estadoNormalizado = (estado || '').toUpperCase().trim();\n  const tipoNormalizado = (tipo || 'estado').toLowerCase().trim();\n  const estadoAnterior = staticData.estados[clave];\n\n  let notificar = false;\n  let motivo = '';\n\n  if (tipoNormalizado === 'incidencia') {\n    notificar = true;\n    motivo = 'Incidencia nueva registrada';\n  } else if (estadoAnterior === undefined) {\n    // Primera vez que se ve la clave\n    staticData.estados[clave] = estadoNormalizado;\n    if (estadoNormalizado !== 'OK') {\n      notificar = true;\n      motivo = `Primera detección en estado ${estadoNormalizado}`;\n    } else {\n      notificar = false;\n      motivo = 'Primera detección en OK (no se notifica)';\n    }\n  } else if (estadoAnterior !== estadoNormalizado) {\n    // Cambio respecto al estado guardado\n    staticData.estados[clave] = estadoNormalizado;\n    notificar = true;\n    motivo = `Cambio de estado: ${estadoAnterior} -> ${estadoNormalizado}`;\n  } else {\n    notificar = false;\n    motivo = `Sin cambios (permanece en ${estadoNormalizado})`;\n  }\n\n  resultados.push({\n    json: {\n      tipo: tipoNormalizado,\n      clave,\n      estado: estadoNormalizado,\n      estado_anterior: estadoAnterior || 'SIN_REGISTRO',\n      detalle: detalle || '',\n      notificar,\n      motivo\n    }\n  });\n}\n\nreturn resultados;"
       },
-      "id": "2817bca4-6d9f-46fd-9f61-4a158c96d4f4",
+      "id": "1a6f99bf-7bb6-442e-a1a5-b8536afdac4f",
       "name": "Detectar Cambio",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -208,
-        128
+        -160,
+        48
       ]
     },
     {
@@ -39,13 +39,13 @@
         },
         "options": {}
       },
-      "id": "edb6d868-06c1-4897-b8fa-9960536eee2d",
+      "id": "cd6a515b-6c03-4111-8a72-50f42600ffc6",
       "name": "¿Debe Notificar?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        16,
-        128
+        64,
+        48
       ]
     },
     {
@@ -139,13 +139,13 @@
           "fallbackOutput": "extra"
         }
       },
-      "id": "60a0e832-7ccf-4ebd-84eb-55d932faa5a2",
+      "id": "ff56c2e9-4fca-46d4-b7f6-815220dc07d8",
       "name": "Tipo de Aviso",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3,
       "position": [
-        240,
-        16
+        288,
+        -64
       ]
     },
     {
@@ -153,13 +153,13 @@
         "mode": "runOnceForEachItem",
         "jsCode": "const { tipo, clave, estado, estado_anterior, detalle, motivo } = $json;\nconst fecha = new Date().toLocaleString('es-ES', { timeZone: 'Europe/Madrid' });\n\nlet prefijo = '[AVISO]';\nlet color = '#e67e22';\n\nif (estado === 'CAIDO' || estado === 'CAÍDO') {\n  prefijo = '[CRÍTICO]';\n  color = '#c0392b';\n} else if (estado === 'DEGRADADO') {\n  prefijo = '[AVISO]';\n  color = '#f39c12';\n} else if (estado === 'OK') {\n  prefijo = '[RECUPERADO]';\n  color = '#27ae60';\n}\n\nconst asunto = `${prefijo} ${clave} (${tipo.toUpperCase()}) - Estado: ${estado}`;\n\nconst html = `\n<div style=\"font-family: Arial, sans-serif; color: #333;\">\n  <h2 style=\"color: ${color};\">${prefijo} Notificación de Monitorización</h2>\n  <table border=\"1\" cellpadding=\"8\" cellspacing=\"0\" style=\"border-collapse: collapse; width: 100%; max-width: 600px;\">\n    <tr style=\"background-color: #f4f4f4;\">\n      <th align=\"left\">Campo</th>\n      <th align=\"left\">Valor</th>\n    </tr>\n    <tr>\n      <td><strong>Servicio / Incidencia</strong></td>\n      <td>${clave} (${tipo})</td>\n    </tr>\n    <tr>\n      <td><strong>Estado Anterior</strong></td>\n      <td>${estado_anterior}</td>\n    </tr>\n    <tr>\n      <td><strong>Estado Nuevo</strong></td>\n      <td style=\"color: ${color}; font-weight: bold;\">${estado}</td>\n    </tr>\n    <tr>\n      <td><strong>Detalle</strong></td>\n      <td>${detalle}</td>\n    </tr>\n    <tr>\n      <td><strong>Fecha</strong></td>\n      <td>${fecha}</td>\n    </tr>\n  </table>\n</div>\n`;\n\nreturn {\n  json: {\n    asunto,\n    html,\n    motivo\n  }\n};"
       },
-      "id": "dc4b84f3-7ef1-4a7f-8f83-c74a9db26800",
+      "id": "88a88209-101b-402a-9eca-5fb33aa22b25",
       "name": "Mensaje HTML",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        464,
-        32
+        512,
+        -48
       ]
     },
     {
@@ -170,18 +170,18 @@
         "html": "={{ $json.html }}",
         "options": {}
       },
-      "id": "02932b16-359d-40ed-9239-ae32c1c05c8c",
+      "id": "7d955319-5b28-4758-8ff5-4a845216069e",
       "name": "Envío Email",
       "type": "n8n-nodes-base.emailSend",
       "typeVersion": 2.1,
       "position": [
-        752,
-        32
+        800,
+        -48
       ],
-      "webhookId": "f071d9eb-a205-48a6-ac21-1dbb0b5b7730",
+      "webhookId": "b27bb0b2-063f-4b19-8e52-c7af72ecffdb",
       "credentials": {
         "smtp": {
-          "id": "Yt1SqOGfBh13BP4Y",
+          "id": "CCfqfNhtNU9XDDlj",
           "name": "SMTP account"
         }
       }
@@ -206,13 +206,13 @@
         },
         "options": {}
       },
-      "id": "393cdeb4-f740-4db8-9769-6fff33b5a5c3",
+      "id": "812022a0-bfd6-47fe-a4af-77f5b1780148",
       "name": "Respuesta Notificado",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        912,
-        32
+        960,
+        -48
       ]
     },
     {
@@ -235,38 +235,25 @@
         },
         "options": {}
       },
-      "id": "cb52a064-bd29-479b-b33b-cbfb44ef97ab",
+      "id": "2a24aa11-c502-4411-a0b9-d11d9f98db9d",
       "name": "Respuesta No Notificado",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        912,
-        224
+        960,
+        144
       ]
     },
     {
       "parameters": {},
-      "id": "6d226b9e-9488-4cfc-82df-a2d55f3fdc78",
+      "id": "cd1a5f46-c6fb-42d4-9284-b13938a35212",
       "name": "Respuesta al Llamador",
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3,
       "position": [
-        1136,
-        128
+        1184,
+        48
       ]
-    },
-    {
-      "parameters": {
-        "jsCode": "const staticData = $getWorkflowStaticData('global'); staticData.estados = {};\nreturn [{ json: { reiniciado: true } }];"
-      },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        -208,
-        -48
-      ],
-      "id": "0a5a32a2-9cec-431e-8f9e-e0ee0da92111",
-      "name": "Borrar_Datos"
     },
     {
       "parameters": {
@@ -287,13 +274,13 @@
           ]
         }
       },
-      "id": "42be8c53-7155-43cd-87e8-b71daeee6ac2",
+      "id": "90e2f360-4080-43f1-a229-9e162439a2ef",
       "name": "Entrada del notificador",
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1.1,
       "position": [
-        -432,
-        128
+        -384,
+        48
       ]
     }
   ],
@@ -410,21 +397,21 @@
       ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
     "timeSavedMode": "fixed",
-    "errorWorkflow": "YoCz5xSVDqDBWf32",
+    "errorWorkflow": "IlhRvHo3rJ65nlzs",
     "callerPolicy": "workflowsFromSameOwner",
     "availableInMCP": false
   },
-  "versionId": "fb692c95-1f7e-4494-98a8-551336a565bd",
+  "versionId": "ef94a662-51a6-4887-809b-692d179dad6b",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "4b7b8fe7401c730e143b7d58ac3d8f781e98fdba341f174ba94e4c40ffab3c8f"
+    "instanceId": "68f36cc15ad6f734307b3db69a5c3da17a2c87c469617f2784f683994e9afb2a"
   },
   "nodeGroups": [],
-  "id": "ohMb1F2oqJOXgBiv",
+  "id": "ed9tpwjLV0anFDa1",
   "tags": []
 }
