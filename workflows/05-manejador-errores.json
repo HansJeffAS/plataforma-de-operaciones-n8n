@@ -1,0 +1,154 @@
+{
+  "name": "05-manejador-errores",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        96,
+        -64
+      ],
+      "id": "67f6380e-3846-4625-9621-f1feae69421a",
+      "name": "Capturar error"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "74f10794-ae60-4b4f-b61c-8411f6d823a8",
+              "name": "Id",
+              "value": "={{ $json.workflow.id }}",
+              "type": "string"
+            },
+            {
+              "id": "e70fde0d-44ee-4a88-8455-edf55b0ae390",
+              "name": "Workflow Name",
+              "value": "={{ $json.workflow.name }}",
+              "type": "string"
+            },
+            {
+              "id": "3e6c1bbe-c1d2-41f4-8d54-3f88750dae94",
+              "name": "NodeError",
+              "value": "={{ $json.execution.lastNodeExecuted }}",
+              "type": "string"
+            },
+            {
+              "id": "d2620914-e8f9-453f-8997-20cad7b26edb",
+              "name": "MessageError",
+              "value": "={{ $json.execution.error.message }}",
+              "type": "string"
+            },
+            {
+              "id": "fea20367-63bf-41c2-87bf-11cc4726cf93",
+              "name": "Date",
+              "value": "={{ $now.toFormat('dd/MM/yyyy HH:mm:ss') }}",
+              "type": "string"
+            },
+            {
+              "id": "8455da36-0ee2-459b-b956-a40f640dd5ca",
+              "name": "Enlace",
+              "value": "={{ $json.execution.url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        320,
+        -64
+      ],
+      "id": "e7f0473c-7030-42ba-936d-153a64da80b4",
+      "name": "Extraer contexto"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\n// Creamos las filas de la tabla dinámicamente\nconst errores = items.map(item => {\n  const data = item.json;\n  return `\n    <tr>\n      <td style=\"padding: 8px; border: 1px solid #ddd;\">${data.Id || ''}</td>\n      <td style=\"padding: 8px; border: 1px solid #ddd;\">${data['Workflow Name'] || ''}</td>\n      <td style=\"padding: 8px; border: 1px solid #ddd;\">${data.NodeError || ''}</td>\n      <td style=\"padding: 8px; border: 1px solid #ddd;\">${data.MessageError || ''}</td>\n      <td style=\"padding: 8px; border: 1px solid #ddd;\">${data.Date || ''}</td>\n      <td style=\"padding: 8px; border: 1px solid #ddd;\">\n        <a href=\"${data.Enlace}\" target=\"_blank\">Ver ejecución</a>\n      </td>\n    </tr>\n  `;\n}).join('');\n\n// Armamos el HTML completo\nconst html = `\n  <div style=\"font-family: Arial, sans-serif; color: #333;\">\n    <h3>Reporte & Gestión global de errores</h3>\n    <table style=\"border-collapse: collapse; width: 100%; font-size: 14px;\">\n      <thead>\n        <tr style=\"background-color: #f4f4f4; text-align: left;\">\n          <th style=\"padding: 8px; border: 1px solid #ddd;\">ID</th>\n          <th style=\"padding: 8px; border: 1px solid #ddd;\">Workflow</th>\n          <th style=\"padding: 8px; border: 1px solid #ddd;\">Nodo con Error</th>\n          <th style=\"padding: 8px; border: 1px solid #ddd;\">Mensaje</th>\n          <th style=\"padding: 8px; border: 1px solid #ddd;\">Fecha</th>\n          <th style=\"padding: 8px; border: 1px solid #ddd;\">Enlace</th>\n        </tr>\n      </thead>\n      <tbody>\n        ${errores}\n      </tbody>\n    </table>\n  </div>\n`;\n\n// Devolvemos un único elemento con el HTML\nreturn [{ json: { html } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        544,
+        -64
+      ],
+      "id": "90e43272-6e07-4633-b8ec-2f5394b7ee9a",
+      "name": "Construir mensaje"
+    },
+    {
+      "parameters": {
+        "fromEmail": "santivediap@gmail.com",
+        "toEmail": "santivediap@gmail.com",
+        "subject": "=[ERROR n8n]  {{ $('Extraer contexto').item.json[\"Workflow Name\"] }} - {{ $('Extraer contexto').item.json.NodeError }}",
+        "html": "={{ $json.html }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        768,
+        -64
+      ],
+      "id": "5e20016c-40d0-4380-beec-c51ff6aa0a8e",
+      "name": "Enviar alerta",
+      "webhookId": "ba17fbd0-d9d6-494d-af21-efcdfed491a6",
+      "credentials": {
+        "smtp": {
+          "id": "Yt1SqOGfBh13BP4Y",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Capturar error": {
+      "main": [
+        [
+          {
+            "node": "Extraer contexto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extraer contexto": {
+      "main": [
+        [
+          {
+            "node": "Construir mensaje",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Construir mensaje": {
+      "main": [
+        [
+          {
+            "node": "Enviar alerta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "57057301-2562-479e-932c-eb131cb63ae4",
+  "meta": {
+    "instanceId": "4b7b8fe7401c730e143b7d58ac3d8f781e98fdba341f174ba94e4c40ffab3c8f"
+  },
+  "nodeGroups": [],
+  "id": "YoCz5xSVDqDBWf32",
+  "tags": []
+}
